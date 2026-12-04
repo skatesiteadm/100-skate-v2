@@ -15,6 +15,7 @@ import {
   postSlugsQuery,
   type Settings,
   settingsQuery,
+  sitemapPostsQuery,
 } from 'lib/sanity.queries'
 import type { PreviewData } from 'next'
 import { createClient, type SanityClient } from 'next-sanity'
@@ -56,6 +57,12 @@ export async function getSettings(client: SanityClient): Promise<Settings> {
 
 export async function getAllPosts(client: SanityClient): Promise<Post[]> {
   return (await client.fetch(indexQuery)) || []
+}
+
+export async function getAllPostsForSitemap(
+  client: SanityClient,
+): Promise<Pick<Post, 'slug' | '_updatedAt'>[]> {
+  return (await client.fetch(sitemapPostsQuery)) || []
 }
 
 export async function getPostCount(client: SanityClient): Promise<number> {

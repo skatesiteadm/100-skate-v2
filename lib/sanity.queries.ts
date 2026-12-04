@@ -37,6 +37,12 @@ export const fikspertoPageQuery = groq`
   ${postFields}
 }`
 
+export const sitemapPostsQuery = groq`
+*[_type == "post" && defined(slug.current)] | order(date desc, _updatedAt desc) {
+  "slug": slug.current,
+  _updatedAt
+}`
+
 export const postSlugsQuery = groq`
 *[_type == "post" && defined(slug.current)][].slug.current
 `
