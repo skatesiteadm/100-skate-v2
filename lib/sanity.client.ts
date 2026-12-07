@@ -61,11 +61,6 @@ export async function getAllPosts(client: SanityClient): Promise<Post[]> {
   return (await client.fetch(indexQuery)) || []
 }
 
-export async function getHomePosts(client: SanityClient): Promise<Post[]> {
-  const result = await client.fetch<HomePostsResult>(homePostsQuery)
-  return arrangeHomePosts(result)
-}
-
 export async function getPostCount(client: SanityClient): Promise<number> {
   return (await client.fetch<number>(postCountQuery)) || 0
 }
@@ -96,4 +91,9 @@ export async function getPostAndMoreStories(
   slug: string,
 ): Promise<{ post: Post; morePosts: Post[] }> {
   return await client.fetch(postAndMoreStoriesQuery, { slug })
+}
+
+export async function getHomePosts(client: SanityClient): Promise<Post[]> {
+  const result = await client.fetch<HomePostsResult>(homePostsQuery)
+  return arrangeHomePosts(result)
 }
