@@ -9,6 +9,7 @@ const postFields = groq`
   coverImage,
   "slug": slug.current,
   "author": author->{name, picture},
+  destaque,
 `
 
 export const settingsQuery = groq`*[_type == "settings"][0]`
@@ -17,6 +18,53 @@ export const indexQuery = groq`
 *[_type == "post"] | order(date desc, _updatedAt desc) [0...15] {
   ${postFields}
 }`
+
+// Home: destaques 1, 2 e 3 marcados no editor + os mais recentes.
+// Se duas materias tiverem a mesma posicao, vale a mais recente (data de publicacao).
+export const homePostsQuery = groq`
+{
+  "destaque1": *[_type == "post" && destaque == "1"] | order(date desc, _updatedAt desc) [0] {
+    ${postFields}
+  },
+  "destaque2": *[_type == "post" && destaque == "2"] | order(date desc, _updatedAt desc) [0] {
+    ${postFields}
+  },
+  "destaque3": *[_type == "post" && destaque == "3"] | order(date desc, _updatedAt desc) [0] {
+    ${postFields}
+  },
+  "recentes": *[_type == "post"] | order(date desc, _updatedAt desc) [0...18] {
+    ${postFields}
+  }
+}`
+
+export interface HomePostsResult {
+  destaque1?: Post | null
+  destaque2?: Post | null
+  destaque3?: Post | null
+  recentes?: Post[]
+}
+
+/**
+ * Monta a lista da home: posicoes 1-3 com os destaques marcados,
+ * posicao vazia recebe o post mais recente que ainda nao apareceu,
+ * e o resto segue por data (ate 15 no total).
+ */
+export function arrangeHomePosts(result: HomePostsResult | null | undefined): Post[] {
+  const recentes = result?.recentes ?? []
+  const marcados = [result?.destaque1, result?.destaque2, result?.destaque3]
+  const usados = new Set(
+    marcados.filter((p): p is Post => Boolean(p?._id)).map((p) => p._id),
+  )
+  const fila = recentes.filter((p) => !usados.has(p._id))
+
+  const topo: Post[] = []
+  for (const marcado of marcados) {
+    const post = marcado?._id ? marcado : fila.shift()
+    if (post) topo.push(post)
+  }
+
+  return [...topo, ...fila].slice(0, 15)
+}
 
 export const postAndMoreStoriesQuery = groq`
 {
@@ -104,6 +152,7 @@ export interface Post {
   author?: Author
   slug?: string
   content?: any
+  destaque?: '1' | '2' | '3' | null
 }
 
 export interface Materia {

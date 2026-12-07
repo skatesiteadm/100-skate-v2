@@ -2,7 +2,7 @@ import IndexPage from 'components/IndexPage'
 import PreviewIndexPage from 'components/PreviewIndexPage'
 import SEO from 'components/SEO'
 import { readToken } from 'lib/sanity.api'
-import { getAllPosts, getClient, getSettings } from 'lib/sanity.client'
+import { getClient, getHomePosts, getSettings } from 'lib/sanity.client'
 import { Post, Revista, Settings, revistaQuery } from 'lib/sanity.queries'
 import { GetStaticProps } from 'next'
 import type { SharedPageProps } from 'pages/_app'
@@ -37,7 +37,7 @@ export const getStaticProps: GetStaticProps<PageProps, Query> = async (ctx) => {
   )
   const [settings, posts = [], revista = null] = await Promise.all([
     getSettings(client),
-    getAllPosts(client),
+    getHomePosts(client),
     client.fetch(revistaQuery),
   ])
   return {

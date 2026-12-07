@@ -6,7 +6,10 @@ import {
   useCdn,
 } from 'lib/sanity.api'
 import {
+  arrangeHomePosts,
   fikspertoPageQuery,
+  homePostsQuery,
+  type HomePostsResult,
   indexQuery,
   type Post,
   postAndMoreStoriesQuery,
@@ -56,6 +59,11 @@ export async function getSettings(client: SanityClient): Promise<Settings> {
 
 export async function getAllPosts(client: SanityClient): Promise<Post[]> {
   return (await client.fetch(indexQuery)) || []
+}
+
+export async function getHomePosts(client: SanityClient): Promise<Post[]> {
+  const result = await client.fetch<HomePostsResult>(homePostsQuery)
+  return arrangeHomePosts(result)
 }
 
 export async function getPostCount(client: SanityClient): Promise<number> {

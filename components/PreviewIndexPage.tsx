@@ -1,14 +1,18 @@
 import { useLiveQuery } from '@sanity/preview-kit'
 import IndexPage, { type IndexPageProps } from 'components/IndexPage'
 import {
-  indexQuery,
-  type Post,
+  arrangeHomePosts,
+  homePostsQuery,
+  type HomePostsResult,
   type Settings,
   settingsQuery,
 } from 'lib/sanity.queries'
 
 export default function PreviewIndexPage(props: IndexPageProps) {
-  const [posts, loadingPosts] = useLiveQuery<Post[]>(props.posts, indexQuery)
+  const [home, loadingPosts] = useLiveQuery<HomePostsResult | null>(
+    null,
+    homePostsQuery,
+  )
   const [settings, loadingSettings] = useLiveQuery<Settings>(
     props.settings,
     settingsQuery,
@@ -18,7 +22,7 @@ export default function PreviewIndexPage(props: IndexPageProps) {
     <IndexPage
       preview
       loading={loadingPosts || loadingSettings}
-      posts={posts || []}
+      posts={home ? arrangeHomePosts(home) : props.posts}
       settings={settings || {}}
     />
   )
