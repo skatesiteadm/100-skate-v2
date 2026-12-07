@@ -52,6 +52,23 @@ export default defineType({
       initialValue: () => new Date().toISOString(),
     }),
 
+    // 3b. Destaque na home
+    defineField({
+      name: 'destaque',
+      title: 'Destaque na home',
+      type: 'string',
+      description:
+        'Escolha a posicao na home. Destaque 1 e o principal (imagem grande). Se duas materias tiverem a mesma posicao, vale a mais recente. Posicao vazia fica com a materia mais recente. Para tirar o destaque, escolha a opcao em branco.',
+      options: {
+        list: [
+          { title: 'Destaque 1 (principal)', value: '1' },
+          { title: 'Destaque 2', value: '2' },
+          { title: 'Destaque 3', value: '3' },
+        ],
+        layout: 'dropdown',
+      },
+    }),
+
     // 4. Author
     defineField({
       name: 'author',
@@ -255,9 +272,11 @@ export default defineType({
       author: 'author.name',
       date: 'date',
       media: 'coverImage',
+      destaque: 'destaque',
     },
-    prepare({ title, media, author, date }) {
+    prepare({ title, media, author, date, destaque }) {
       const subtitles = [
+        destaque && `Destaque ${destaque} ·`,
         author && `por ${author}`,
         date && `em ${format(parseISO(date), 'dd/MM/yyyy')}`,
       ].filter(Boolean)
