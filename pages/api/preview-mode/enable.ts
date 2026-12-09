@@ -27,7 +27,7 @@ export default async function handler(
     studioPreviewPerspective,
   } = await validatePreviewUrl(client, req.url)
   if (!isValid) {
-    return new Response('Invalid secret', { status: 401 })
+    return res.status(401).send('Invalid secret')
   }
 
   // Enable Preview Mode by setting the cookies, and current selected perspective as preview data that can be retrieved in getStaticProps

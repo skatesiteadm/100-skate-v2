@@ -15,7 +15,6 @@
     "singleQuote": true
   },
   "dependencies": {
-    "@number-flow/react": "^0.6.0",
     "@sanity/client": "7.12.0",
     "@sanity/icons": "3.7.4",
     "@sanity/image-url": "1.2.0",
@@ -33,11 +32,11 @@
     "groq": "4.10.3",
     "intl-segmenter-polyfill": "0.4.4",
     "lucide-react": "^1.7.0",
-    "next": "15.5.9",
+    "next": "15.5.29",
     "next-sanity": "11.5.5",
     "next-sanity-image": "6.2.0",
-    "react": "19.2.1",
-    "react-dom": "19.2.1",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "sanity": "4.10.3",
     "sanity-plugin-asset-source-unsplash": "4.0.1",
     "sanity-plugin-iframe-pane": "4.0.0",
@@ -48,7 +47,7 @@
     "@tailwindcss/typography": "0.5.19",
     "@types/react": "19.2.2",
     "eslint": "8.57.1",
-    "eslint-config-next": "15.5.6",
+    "eslint-config-next": "15.5.29",
     "eslint-plugin-simple-import-sort": "12.1.1",
     "postcss": "8.5.6",
     "prettier": "3.6.2",
@@ -59,5 +58,8 @@
   },
   "engines": {
     "node": "22.x"
+  },
+  "overrides": {
+    "sharp": "^0.35.5"
   }
 }

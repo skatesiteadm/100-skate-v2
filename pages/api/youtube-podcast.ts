@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
+import { parseLimit } from 'lib/parseLimit'
 import { YOUTUBE_PODCAST_PLAYLIST_ID } from 'lib/youtube.constants'
 
 const API_KEY = process.env.YOUTUBE_API_KEY
@@ -8,7 +9,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ videos: [] })
   }
 
-  const limit = Math.min(parseInt((req.query.limit as string) || '10', 10), 50)
+  const limit = parseLimit(req.query.limit, 10)
 
   try {
     const playlistRes = await fetch(

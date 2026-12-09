@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
+import { parseLimit } from 'lib/parseLimit'
 import { getClient } from 'lib/sanity.client'
 
 const client = getClient()
@@ -18,7 +19,7 @@ export default async function handler(
   }
 
   const searchTerm = q.trim()
-  const resultLimit = Math.min(parseInt((limit as string) || '20', 10), 50)
+  const resultLimit = parseLimit(limit, 20)
 
   try {
     const results = await client.fetch(
