@@ -8,6 +8,7 @@ import {
   getPostAndMoreStories,
   getSettings,
 } from 'lib/sanity.client'
+import { urlForOgImage } from 'lib/sanity.image'
 import { Post, Settings } from 'lib/sanity.queries'
 import { GetStaticProps } from 'next'
 import type { SharedPageProps } from 'pages/_app'
@@ -36,7 +37,7 @@ export default function ProjectSlugRoute(props: PageProps) {
       <SEO
         title={post.title}
         description={post.excerpt}
-        image={post.coverImage?.asset?.url}
+        image={urlForOgImage(post.coverImage)}
         url={`https://cemporcentoskate.com/posts/${post.slug}`}
         type="article"
         publishedAt={post.date}
