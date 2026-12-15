@@ -1,6 +1,6 @@
 "use client"
 import cn from 'classnames'
-import { motion } from 'framer-motion'
+import { motion, type MotionStyle } from 'framer-motion'
 import { CSSProperties, useEffect, useRef } from 'react'
 
 interface BorderBeamProps {
@@ -56,7 +56,7 @@ export function BorderBeam({
           '--light-width': `${lightWidth}px`,
           width: 'var(--light-width)',
           offsetPath: 'var(--path)',
-        } as CSSProperties}
+        } as MotionStyle}
         animate={{ offsetDistance: ['0%', '100%'] }}
         transition={{ duration: duration, repeat: Infinity, ease: 'linear' }}
       />

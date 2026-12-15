@@ -5,7 +5,7 @@
     "build": "next build && sanity manifest extract --path public/studio/static",
     "dev": "next --turbopack",
     "format": "npx prettier --write . --ignore-path .gitignore --cache",
-    "lint": "next lint . --ignore-path .gitignore",
+    "lint": "eslint .",
     "lint:fix": "npm run format && npm run lint -- --fix",
     "start": "next start",
     "type-check": "tsc --noEmit"
@@ -32,11 +32,11 @@
     "groq": "4.10.3",
     "intl-segmenter-polyfill": "0.4.4",
     "lucide-react": "^1.7.0",
-    "next": "15.5.29",
+    "next": "16.5.1",
     "next-sanity": "11.5.5",
     "next-sanity-image": "6.2.0",
-    "react": "19.2.9",
-    "react-dom": "19.2.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "sanity": "4.10.3",
     "sanity-plugin-asset-source-unsplash": "4.0.1",
     "sanity-plugin-iframe-pane": "4.0.0",
@@ -45,9 +45,9 @@
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.14",
     "@tailwindcss/typography": "0.5.19",
-    "@types/react": "19.2.2",
-    "eslint": "8.57.1",
-    "eslint-config-next": "15.5.29",
+    "@types/react": "19.3.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
     "eslint-plugin-simple-import-sort": "12.1.1",
     "postcss": "8.5.6",
     "prettier": "3.6.2",
@@ -60,6 +60,10 @@
     "node": "22.x"
   },
   "overrides": {
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "@types/react": "19.3.4",
+    "next-sanity-image": {
+      "next": "$next"
+    }
   }
 }
