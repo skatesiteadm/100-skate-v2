@@ -11,6 +11,7 @@ export default function ContatoPage() {
   const [enviado, setEnviado] = useState(false)
   const [form, setForm] = useState({ nome: '', email: '', empresa: '', mensagem: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [site, setSite] = useState('') // honeypot
 
   function validate() {
     const e: Record<string, string> = {}
@@ -29,6 +30,30 @@ export default function ContatoPage() {
       return
     }
     setErrors({})
+    if (site) {
+      setEnviado(true)
+      return
+    }
+
+    // Grava na base de leads (Supabase). Se falhar, o envio pelo Formspree segue,
+    // que é o que avisa a equipe por e-mail.
+    const params = new URLSearchParams(window.location.search)
+    fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tipo: 'contato',
+        nome: form.nome,
+        email: form.email,
+        empresa: form.empresa,
+        mensagem: form.mensagem,
+        pagina: window.location.pathname,
+        utm_source: params.get('utm_source'),
+        utm_medium: params.get('utm_medium'),
+        utm_campaign: params.get('utm_campaign'),
+      }),
+    }).catch(() => {})
+
     try {
       const res = await fetch('https://formspree.io/f/xykbwbjj', {
         method: 'POST',
@@ -96,10 +121,17 @@ export default function ContatoPage() {
               {enviado ? (
                 <div className="bg-black text-white rounded-2xl p-8 text-center">
                   <span className="text-[#ff44cc] text-4xl font-black block mb-4">ok.</span>
-                  <p className="text-gray-400">Seu cliente de email foi aberto. A gente responde em breve.</p>
+                  <p className="text-gray-400">Mensagem enviada. A gente responde em breve.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+
+                  <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                    <label>
+                      Não preencha
+                      <input type="text" name="site" tabIndex={-1} autoComplete="off" value={site} onChange={(e) => setSite(e.target.value)} />
+                    </label>
+                  </div>
 
                   <div className="flex flex-col gap-1">
                     <label className="text-xs font-black uppercase tracking-widest text-black dark:text-white">Nome *</label>

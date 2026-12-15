@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/leads/keepalive", "schedule": "17 9 * * *" }
+  ]
+}
