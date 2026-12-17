@@ -42,9 +42,6 @@ const config: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  eslint: {
-    ignoreDuringBuilds: false,
-  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
